@@ -11,7 +11,7 @@ return [
         'description' => 'Kami membangun manusia yang beriman, berkarakter, kompeten, dan mampu memberikan manfaat.',
         'image' => 'mAboutIMG/about.avif',
         'image_alt' => 'Kamera dengan lensa di atas meja berlatar gelap',
-        'caption' => 'Sejak 2013, terus bertumbuh bersama.',
+        'caption' => 'Sejak 2025, terus bertumbuh bersama.',
     ],
     'navigation_aria_label' => 'Jelajahi Dinoyo Kamera Way',
     'navigation' => [
@@ -27,7 +27,7 @@ return [
     'philosophy' => [
         'eyebrow' => '01 / Filosofi',
         'title' => 'Bisnis yang tumbuh, dimulai dari manusianya.',
-        'lead' => 'Dinoyo Kamera adalah perusahaan retail kamera yang bertumbuh sejak 2013, berfokus pada jual beli kamera second berkualitas, pelayanan terpercaya, dan pengembangan sumber daya manusia.',
+        'lead' => 'Dinoyo Kamera adalah perusahaan retail kamera yang bertumbuh sejak 2025, berfokus pada jual beli kamera second berkualitas, pelayanan terpercaya, dan pengembangan sumber daya manusia.',
         'paragraphs' => [
             'Kami adalah tempat untuk belajar, bekerja, berprestasi, mencari rezeki halal, dan membangun masa depan bersama.',
             'Kami membangun manusia yang beriman, berkarakter, kompeten, dan mampu memberikan manfaat bagi keluarga, perusahaan, agama, serta bangsa.',
