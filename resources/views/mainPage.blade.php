@@ -1,6 +1,7 @@
 @extends('layouts.customer')
 
 @section('title', 'Dinoyo Kamera')
+@section('lang', 'id')
 
 @push('styles')
     <link href="https://cdn.jsdelivr.net/npm/typeit@8.7.1/dist/index.min.css" rel="stylesheet">
@@ -76,6 +77,8 @@
                     </div>
                 </div>
             </section>
+
+
 
         <!-- Categories -->
         <section id="Kategori" class="py-4" data-aos="fade-up" data-aos-delay="100">
@@ -215,6 +218,46 @@
                         @endforeach
                     </div>
                 @endif
+            </div>
+        </section>
+
+        <section id="jual-kamera" class="sell-camera-section" aria-labelledby="sell-camera-title">
+            @php
+                $sellPhone = preg_replace('/\D+/', '', $cat_setting?->nomor_telfon ?? '');
+                if (str_starts_with($sellPhone, '0')) {
+                    $sellPhone = '62' . substr($sellPhone, 1);
+                } elseif (str_starts_with($sellPhone, '8')) {
+                    $sellPhone = '62' . $sellPhone;
+                }
+                $sellMessage = 'Halo Dinoyo Kamera, saya ingin menawarkan kamera saya. Boleh dibantu proses dan persyaratannya?';
+                $sellUrl = $sellPhone ? 'https://wa.me/' . $sellPhone . '?text=' . rawurlencode($sellMessage) : url('/contact');
+            @endphp
+            <div class="container">
+                <div class="sell-camera-panel">
+                    <div class="sell-camera-intro">
+                        <p class="sell-camera-eyebrow">JUAL KAMERA</p>
+                        <h2 id="sell-camera-title">Jual kameramu ke<br>Dinoyo Kamera</h2>
+                        <p class="sell-camera-description">Hubungi tim kami untuk konsultasi penjualan kameramu.</p>
+                        <a href="{{ $sellUrl }}" class="sell-camera-cta">
+                            <i class="bi bi-whatsapp" aria-hidden="true"></i> Tawarkan kamera
+                            <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+                        </a>
+                        <h3 class="sell-camera-checklist-title">Persyaratan penjualan</h3>
+                        <ul class="sell-camera-requirements">
+                            <li><i class="bi bi-box-seam" aria-hidden="true"></i><span>Box dan/atau<br><strong>nota pembelian</strong></span></li>
+                            <li><i class="bi bi-person-vcard" aria-hidden="true"></i><span>Identitas diri<br><strong>KTP / SIM / paspor / lainnya</strong></span></li>
+                        </ul>
+                        <ol class="sell-camera-steps" aria-label="Alur menjual kamera">
+                            <li><i class="bi bi-chat-dots" aria-hidden="true"></i><span><small>01</small> Kirim foto</span></li>
+                            <li><i class="bi bi-search" aria-hidden="true"></i><span><small>02</small> Cek unit</span></li>
+                            <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span><small>03</small> Sepakati harga</span></li>
+                        </ol>
+                        <p class="sell-camera-note">Harga akhir sesuai kondisi dan hasil pengecekan unit.</p>
+                    </div>
+                    <div class="sell-camera-visual">
+                        <img src="{{ asset('productIMG/3/31.png') }}" alt="Kamera Fujifilm X-A10 dengan lensa kit" loading="lazy" width="1080" height="1080">
+                    </div>
+                </div>
             </div>
         </section>
 
