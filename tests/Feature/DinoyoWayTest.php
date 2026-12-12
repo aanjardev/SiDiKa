@@ -133,6 +133,42 @@ class DinoyoWayTest extends TestCase
         $this->assertSame(1, $xpath->query('//*[@id="budaya-organisasi"]//*[contains(@class,"way-indicator-table")]')->length);
     }
 
+    public function test_admin_can_save_content_submitted_by_the_editor_form(): void
+    {
+        DB::table('catalog_settings')->update(['dinoyo_way_content' => json_encode([
+            'navigation' => [['label' => 'Filosofi tersimpan']],
+        ])]);
+        $this->withoutVite();
+        $this->actingAs(new \App\Models\User(['id' => 1, 'name' => 'Admin', 'role' => 'manager']));
+        $response = $this->get('/admin/dinoyo-kamera-way')->assertOk();
+        $document = new \DOMDocument;
+        @$document->loadHTML(mb_convert_encoding($response->getContent(), 'HTML-ENTITIES', 'UTF-8'));
+        $xpath = new \DOMXPath($document);
+        $fields = $xpath->query('//*[@id="dinoyoWayForm"]//input[@name] | //*[@id="dinoyoWayForm"]//textarea[@name]');
+        $pairs = [];
+        foreach ($fields as $field) {
+            $value = $field->tagName === 'textarea' ? $field->textContent : $field->getAttribute('value');
+            if ($field->getAttribute('name') === 'content[hero][title]') $value = 'Judul baru dari editor';
+            $pairs[] = urlencode($field->getAttribute('name')).'='.urlencode($value);
+        }
+        parse_str(implode('&', $pairs), $payload);
+
+        $this->assertArrayNotHasKey('navigation', $payload['content']);
+        $this->post('/admin/dinoyo-kamera-way', $payload)
+            ->assertSessionHasNoErrors()
+            ->assertRedirect(route('admin.dinoyo-way.edit'));
+        $this->assertSame('Judul baru dari editor', \App\Models\CatalogSettings::first()->dinoyo_way_content['hero']['title']);
+        $stored = \App\Models\CatalogSettings::first()->dinoyo_way_content;
+        $this->assertCount(8, $stored['navigation']);
+        $this->assertSame('Filosofi tersimpan', $stored['navigation'][0]['label']);
+        $this->get('/dinoyo-kamera-way')->assertOk()->assertSee('Judul baru dari editor');
+
+        $payload['content']['navigation'] = [['label' => '']];
+        $this->post('/admin/dinoyo-kamera-way', $payload)
+            ->assertSessionHasErrors('content.navigation.0.label');
+        $this->assertSame($stored, \App\Models\CatalogSettings::first()->dinoyo_way_content);
+    }
+
     public function test_admin_way_editor_requires_authentication(): void
     {
         $this->get('/admin/dinoyo-kamera-way')->assertForbidden();

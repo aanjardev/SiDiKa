@@ -9,6 +9,16 @@ class DinoyoWayUpdateRequest extends FormRequest
 {
     public function authorize(): bool { return auth()->check(); }
 
+    protected function prepareForValidation(): void
+    {
+        $content = $this->input('content');
+        if (is_array($content) && !array_key_exists('navigation', $content)) {
+            $content['navigation'] = app(DinoyoWayContent::class)->get()['navigation'];
+            $content['navigation'] = array_map(fn ($item) => ['label' => $item['label']], $content['navigation']);
+            $this->merge(['content' => $content]);
+        }
+    }
+
     public function rules(): array
     {
         $rules = ['content' => ['required', 'array']];
