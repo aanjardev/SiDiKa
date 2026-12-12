@@ -97,6 +97,7 @@
         </div>
         <div style="float: right; width: 30%; text-align: left;">
             <p style="margin: 5px;"><strong>Customer:</strong> {{ $pembelian->customer->nama ?? '-' }}</p>
+            <p style="margin: 5px;"><strong>NIK:</strong> {{ $pembelian->customer->identitas ?? '-' }}</p>
             <p style="margin: 5px;"><strong>Telp:</strong> {{ $pembelian->customer->no_telp ?? '-' }}</p>
             <p style="margin: 5px;"><strong>Kasir:</strong> {{ $pembelian->user->name ?? '-' }}</p>
         </div>
@@ -181,8 +182,8 @@
         {{-- TEMPAT TANDA TANGAN --}}
         <div class="signature-box">
             <div class="signature-col">
-                <p style="margin-bottom: 50px;">Pembeli / Customer</p>
-                <p style="border-bottom: 1px solid #000; width: 80%; margin: 0 auto; padding-bottom: 5px;">( {{ $pembelian->customer->nama ?? 'Nama Pembeli' }} )</p>
+                <p style="margin-bottom: 50px;">Penjual / Customer</p>
+                <p style="border-bottom: 1px solid #000; width: 80%; margin: 0 auto; padding-bottom: 5px;">( {{ $pembelian->customer->nama ?? 'Nama Penjual' }} )</p>
             </div>
             <div class="signature-col">
                 <p style="margin-bottom: 50px;">Hormat Kami,</p>
@@ -192,12 +193,17 @@
         <div style="clear: both;"></div>
 
         {{-- NOTES / KETENTUAN --}}
-        <div class="section-title" style="margin-top: 30px;">CATATAN & KETENTUAN</div>
-        <ul style="font-size: 11px; padding-left: 15px; margin-top: 5px; list-style-type: disc;">
-            <li style="margin-bottom: 5px;">Pembelian yang sudah disepakati (DEAL) tidak dapat dibatalkan atau ditukar kembali.</li>
-            <li style="margin-bottom: 5px;">Kondisi unit dan serial number yang tertera pada nota ini adalah hasil pengecekan oleh petugas dan telah disetujui oleh Pembeli.</li>
-            <li style="margin-bottom: 5px;">Nota ini berlaku sebagai bukti transaksi jual beli.</li>
-        </ul>
+        <div style="page-break-inside: avoid;">
+            <div class="section-title" style="margin-top: 30px;">CATATAN & KETENTUAN</div>
+            <ul style="font-size: 11px; padding-left: 15px; margin-top: 5px; list-style-type: disc;">
+                <li style="margin-bottom: 5px;">Dengan ini PENJUAL dengan sadar mengaku Unit yang terlampir sebagai miliknya dan secara sadar telah menjual unit dengan sukarela tanpa paksaan.</li>
+                <li style="margin-bottom: 5px;">Dengan ini PEMILIK bertanggung jawab penuh bahwasanya Unit yang dijual merupakan MILIK PRIBADI bukan Unit curian atau tindakan kriminal lainnya.</li>
+                <li style="margin-bottom: 5px;">Dengan ini PEMILIK sadar secara hukum bahwasanya akan bertanggung jawab apabila ada masalah hukum dikemudian hari dengan unit terlampir.</li>
+                <li style="margin-bottom: 5px;">Kondisi unit dan serial number yang tertera pada nota ini adalah hasil pengecekan oleh petugas dan telah disetujui oleh Pembeli.</li>
+                <li style="margin-bottom: 5px;">Pembelian Unit yang sudah disepakati (DEAL) tidak dapat dibatalkan atau ditukar Kembali.</li>
+                <li style="margin-bottom: 5px;">Nota ini berlaku sebagai bukti transaksi jual beli.</li>
+            </ul>
+        </div>
     </div>
 
     {{-- FOOTER PERUSAHAAN --}}

@@ -94,6 +94,7 @@
         </div>
         <div style="float: right; width: 30%; text-align: left;">
             <p style="margin: 5px;"><strong>Customer:</strong> {{ $penjualan->customer->nama ?? '-' }}</p>
+            <p style="margin: 5px;"><strong>NIK:</strong> {{ $penjualan->customer->identitas ?? '-' }}</p>
             <p style="margin: 5px;"><strong>Telp:</strong> {{ $penjualan->customer->no_telp ?? '-' }}</p>
             <p style="margin: 5px;"><strong>Kasir:</strong> {{ $penjualan->user->name ?? '-' }}</p>
         </div>
