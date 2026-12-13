@@ -195,7 +195,7 @@
         {{-- NOTES / KETENTUAN --}}
         <div style="page-break-inside: avoid;">
             <div class="section-title" style="margin-top: 30px;">CATATAN & KETENTUAN</div>
-            <ul style="font-size: 11px; padding-left: 15px; margin-top: 5px; list-style-type: disc;">
+            <ul style="font-size: 11px; padding-left: 15px; margin-top: 5px; list-style-type: disc; text-align: justify;">
                 <li style="margin-bottom: 5px;">Dengan ini PENJUAL dengan sadar mengaku Unit yang terlampir sebagai miliknya dan secara sadar telah menjual unit dengan sukarela tanpa paksaan.</li>
                 <li style="margin-bottom: 5px;">Dengan ini PEMILIK bertanggung jawab penuh bahwasanya Unit yang dijual merupakan MILIK PRIBADI bukan Unit curian atau tindakan kriminal lainnya.</li>
                 <li style="margin-bottom: 5px;">Dengan ini PEMILIK sadar secara hukum bahwasanya akan bertanggung jawab apabila ada masalah hukum dikemudian hari dengan unit terlampir.</li>

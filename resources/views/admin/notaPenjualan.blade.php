@@ -220,12 +220,12 @@
         {{-- CATATAN TRANSAKSI --}}
         @if(!empty($penjualan->keterangan))
         <div class="section-title" style="margin-top: 20px;">CATATAN</div>
-        <p style="font-size: 12px; margin: 4px 0 0 0; line-height: 1.4;">{{ $penjualan->keterangan }}</p>
+        <p style="font-size: 12px; margin: 4px 0 0 0; line-height: 1.4; text-align: justify;">{{ $penjualan->keterangan }}</p>
         @endif
 
         {{-- CATATAN & KETENTUAN (Diperbarui dengan keterangan depresiasi Transaksi) --}}
         <div class="section-title" style="margin-top: 30px;">KETENTUAN</div>
-        <ul style="font-size: 11px; padding-left: 15px; margin-top: 5px; list-style-type: disc;">
+        <ul style="font-size: 11px; padding-left: 15px; margin-top: 5px; list-style-type: disc; text-align: justify;">
             <li style="margin-bottom: 5px;">Barang yang sudah dibeli tidak dapat dikembalikan kecuali ada perjanjian tertulis.</li>
             <li style="margin-bottom: 5px;">Kerusakan setelah barang diterima bukan tanggung jawab toko kecuali tercantum dalam garansi.</li>
             <li style="margin-bottom: 5px;">Nota ini berlaku sebagai bukti transaksi penjualan.</li>
